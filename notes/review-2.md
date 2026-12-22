@@ -23,3 +23,18 @@
 |---|---|---|---|
 | 참고 | `catalog/templatetags/member.py:24-25` | 골드 할인율을 0%로 설정하면 10원 미만을 버리지 않는다. 지금의 10%와 예정된 15%에는 영향이 없다 | 0%인 골드도 버려야 하면 분기 기준을 등급(`basic`)으로 바꾼다. 지금은 고치지 않는다 |
 | 참고 | `notes/FEATURE_MAP.md` | F-PRICING-004의 코드 칸에 `member.py:discount_rate`가 없다 | 반영함(매핑 유지 규칙) |
+
+## 두 번째 리뷰 — `code-review` 스킬
+
+범위: `baseline-2..fixed-2`. 테스트와 검사 명령은 실행하지 않고 코드와 문서를 읽었다.
+
+**결론: Standards 필수 수정 0(참고 3) · Spec 필수 수정 0(참고 1).**
+
+| 축 | 구분 | 파일:줄 | 내용 | 처리 |
+|---|---|---|---|---|
+| Standards | 참고 | `notes/FEATURE_MAP.md` 「공용」 표 | `member.py`는 머리글을 거쳐 모든 화면이 읽는데 「공용」 표시가 없다 | 확인함(사실). 「공용」 표에 더함 |
+| Standards | 참고 | `catalog/shop_views.py:7` | 뷰가 템플릿 필터 모듈에서 계산 함수를 가져온다 | 승인한 추천안의 방법. 그대로 둔다 |
+| Standards | 참고 | `member.py:24` · `header_extra.html:11` | 계산은 할인율로, 배너는 등급으로 나눠 골드 0%면 「0% 할인」이 보인다 | 0% 운영 계획이 없어 그대로 둔다 |
+| Spec | 참고 | `catalog/templatetags/member.py:24-25` | 골드 할인율 0%면 10원 미만을 버리지 않는다 | 첫 리뷰와 같은 지적. 그대로 둔다 |
+
+두 리뷰의 결론: `review-diff`와 `code-review` 모두 「필수 수정」 없음.

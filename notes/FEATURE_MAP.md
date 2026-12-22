@@ -12,6 +12,7 @@
 | `templates/partials/header_extra.html` (공용) | 회원 등급 선택과 할인 배너 |
 | `templates/partials/nav_extra.html` (공용) | 장바구니 · 픽업 예약 메뉴 |
 | `catalog/context_processors.py` (공용) | 모든 화면에 회원 등급 · 장바구니 수를 넘긴다 |
+| `catalog/templatetags/member.py` (공용) | 할인율 · 회원가 계산. 머리글 배너(`header_extra.html`)가 모든 화면에서 읽는다 |
 | `bakery/settings.py` (공용) | 설정값(할인율 · 예약 규칙 숫자) |
 | `bakery/urls.py` · `catalog/urls.py` (공용) | 주소 연결 |
 
